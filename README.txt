@@ -19,3 +19,7 @@ Antes de publicar:
 - Completar biografía curada, equipo, contacto, ficha técnica y créditos.
 - Configurar dominio y alojamiento web.
 - Las fuentes tipográficas externas usan Google Fonts; si se requiere funcionamiento 100% local, sustituirlas por fuentes alojadas en el sitio.
+
+Reproducción automática:
+- La pista 'Una palabra — Voz y bombo' intenta reproducirse al cargar la página.
+- Los navegadores pueden impedir el autoplay audible por sus políticas; en ese caso, la reproducción comienza con la primera interacción del visitante o al pulsar reproducir.
