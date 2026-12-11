@@ -49,7 +49,7 @@ section{padding:110px 0}.section-head{display:flex;justify-content:space-between
 <article class="work-card"><div><div class="num">12 — REPERTORIO</div><h3>Piececitos de niño</h3><p>Pieza incorporada al repertorio musical.</p></div><span class="tag">Poesía</span></article>
 <article class="work-card"><div><div class="num">13 — REPERTORIO</div><h3>Besos</h3><p>Pieza incorporada al repertorio musical.</p></div><span class="tag">Poesía</span></article>
 </div></div></section>
-<section id="escuchar"><div class="wrap audio-layout"><div class="audio-art"><img src="assets/gabriela-retrato-ilustrado.webp" alt="Retrato ilustrado de Gabriela Mistral"></div><div class="audio-panel"><div class="eyebrow">Archivo sonoro · Pieza disponible</div><h3>Una palabra<br><i>voz y bombo</i></h3><p>Una primera aproximación sonora al universo de la obra. Escucha el registro entregado como material de trabajo para esta producción.</p><div class="player"><div class="player-top"><strong>UNA PALABRA — VOZ Y BOMBO</strong><span>Audio original</span></div><audio controls preload="metadata"><source src="assets/una-palabra-voz-y-bombo.mp3" type="audio/mpeg">Tu navegador no puede reproducir este audio.</audio><small>Archivo recibido: UNA PALABRA VOZ Y BOMBO.mp3 · 02:18. La ficha artística y los créditos definitivos se completarán con la información de producción.</small></div></div></div></section>
+<section id="escuchar"><div class="wrap audio-layout"><div class="audio-art"><img src="assets/gabriela-retrato-ilustrado.webp" alt="Retrato ilustrado de Gabriela Mistral"></div><div class="audio-panel"><div class="eyebrow">Archivo sonoro · Pieza disponible</div><h3>Una palabra<br><i>voz y bombo</i></h3><p>Una primera aproximación sonora al universo de la obra. Escucha el registro entregado como material de trabajo para esta producción.</p><div class="player"><div class="player-top"><strong>UNA PALABRA — VOZ Y BOMBO</strong><span>Audio original</span></div><audio id="obra-audio" controls autoplay preload="auto"><source src="assets/una-palabra-voz-y-bombo.mp3" type="audio/mpeg">Tu navegador no puede reproducir este audio.</audio><small>Reproducción automática activada. Algunos navegadores bloquean el audio con sonido hasta que interactúes con la página; si ocurre, pulsa reproducir. · 02:18.</small></div></div></div></section>
 <section class="video-section" id="audiovisual"><div class="wrap video-layout"><div class="video-frame"><video controls preload="metadata" poster="assets/gabriela-retrato-historico.jpg"><source src="assets/cancion-quechua-video.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></div><div class="video-copy"><div class="eyebrow">Archivo audiovisual</div><h2>Gabriela Mistral en imagen y memoria.</h2><p>Material audiovisual incorporado al archivo del proyecto: “Gabriela Mistral — Canción quechua”. Este registro amplía la dimensión visual y documental de la propuesta.</p><p>La pieza se conserva como material recibido, sin atribuirle todavía una relación de escena específica dentro de la secuencia principal.</p></div></div></section>
 <section><div class="wrap"><div class="section-head"><div><div class="eyebrow">Desarrollo escénico</div><h2>La obra, paso a paso.</h2></div><p>Una composición que alterna palabra hablada, canción, instrumentación y movimiento. El orden recoge la pauta entregada por el equipo del proyecto.</p></div><div class="timeline">
 <div class="timeline-item"><div class="n">01</div><div><h3>Monólogo de apertura</h3><p>Presentación biográfica y propósito de la obra, destacando los hitos de Gabriela Mistral que resulten pertinentes.</p></div></div>
@@ -73,5 +73,17 @@ section{padding:110px 0}.section-head{display:flex;justify-content:space-between
 const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
 menu.addEventListener('click',()=>nav.classList.toggle('open'));
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+// Intentar iniciar la pieza al cargar. Si el navegador bloquea el autoplay con sonido,
+// reintentar en la primera interacción del visitante.
+const obraAudio=document.getElementById('obra-audio');
+if (obraAudio) {
+  const startAudio=()=>obraAudio.play().then(()=>{
+    window.removeEventListener('pointerdown',startAudio);
+    window.removeEventListener('keydown',startAudio);
+  }).catch(()=>{});
+  window.addEventListener('load',startAudio,{once:true});
+  window.addEventListener('pointerdown',startAudio,{once:true});
+  window.addEventListener('keydown',startAudio,{once:true});
+}
 </script>
 </body></html>
